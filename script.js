@@ -246,13 +246,15 @@ function cardTemplate(project, index) {
   return `
     <article class="project-card">
       <div class="card-art" style="background:${project.color}">
-        <img class="project-art-image" src="${projectImages[project.id]}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <button class="card-art-trigger" type="button" data-project-id="${project.id}" aria-label="View ${project.title} details">
+          <img class="project-art-image" src="${projectImages[project.id]}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </button>
         <span class="card-number">PROJECT / ${String(index + 1).padStart(2, "0")}</span>
         <span class="card-board">${project.board}</span>
       </div>
       <div class="card-content">
         <div class="card-meta"><span class="class-tag">${classLabel(project.classes)}</span><span class="difficulty"><i></i>${project.difficulty}</span></div>
-        <h3>${project.title}</h3>
+        <h3><button class="project-title-button" type="button" data-project-id="${project.id}">${project.title}</button></h3>
         <p>${project.summary}</p>
         <div class="card-footer">
           <span class="component-preview">${project.components.slice(0, 2).join(" • ")} + more</span>
