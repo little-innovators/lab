@@ -385,15 +385,64 @@ const projectImages = {
   default: "project-images/project-idea.svg"
 };
 
+const basicsLessons = [
+  {
+    title: "Make one LED glow",
+    description: "Light a single red LED and learn why every LED needs a current-limiting resistor.",
+    parts: ["Regulated 5V USB supply", "1 red LED", "1 × 220Ω resistor", "Breadboard + jumpers"],
+    diagram: "+5V ── 220Ω ── LED ── GND",
+    wiring: "Connect +5V to the resistor, then to the LED's long leg (anode). Connect the short leg or flat side (cathode) to GND.",
+    concept: "LEDs have a direction. The resistor limits current and protects the LED.",
+    youtubeUrl: ""
+  },
+  {
+    title: "Connect LEDs in series",
+    description: "Put two red LEDs in one path and see how a series connection shares the same current.",
+    parts: ["Regulated 5V USB supply", "2 red LEDs", "1 × 220Ω resistor", "Breadboard + jumpers"],
+    diagram: "+5V ── 220Ω ── LED 1 ── LED 2 ── GND",
+    wiring: "Connect +5V through the resistor, then LED 1 anode-to-cathode into LED 2 anode-to-cathode, and finish at GND. Use red LEDs with this 5V example.",
+    concept: "The same current flows through both LEDs. If the path breaks, both turn off.",
+    youtubeUrl: ""
+  },
+  {
+    title: "Connect LEDs in parallel",
+    description: "Build two separate LED branches and compare their behavior with the series circuit.",
+    parts: ["Regulated 5V USB supply", "2 red LEDs", "2 × 220Ω resistors", "Breadboard + jumpers"],
+    diagram: "             ┌─ 220Ω ─ LED 1 ─┐\n+5V ──────────┤                 ├── GND\n             └─ 220Ω ─ LED 2 ─┘",
+    wiring: "Split +5V into two branches. Put one resistor and one LED in each branch, with each LED's cathode returning to GND. Do not share one resistor between the branches.",
+    concept: "Each branch gets its own resistor, helping each LED draw a safe, balanced current.",
+    youtubeUrl: ""
+  }
+];
+
 const state = { classFilter: "all", boardFilter: "all", search: "" };
 const PROJECTS_PER_PAGE = 9;
 let showAllProjects = false;
 const grid = document.querySelector("#project-grid");
+const basicsGrid = document.querySelector("#basics-grid");
 const emptyState = document.querySelector("#empty-state");
 const count = document.querySelector("#project-count");
 const projectListActions = document.querySelector("#project-list-actions");
 const moreProjectsButton = document.querySelector("#project-more-button");
 const projectPage = document.querySelector("#project-page");
+
+function renderBasicsLessons() {
+  basicsGrid.innerHTML = basicsLessons.map((lesson, index) => {
+    const youtubeUrl = lesson.youtubeUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(`${lesson.title} beginner electronics`)}`;
+    const youtubeLabel = lesson.youtubeUrl ? "Watch lesson on YouTube" : "Find a YouTube tutorial";
+    return `
+      <article class="basics-card">
+        <div class="basics-card-top"><span>LESSON / ${String(index + 1).padStart(2, "0")}</span><span>5V · DC</span></div>
+        <h3>${lesson.title}</h3>
+        <p class="basics-card-description">${lesson.description}</p>
+        <div class="basics-parts"><p class="basics-label">YOU'LL NEED</p><p>${lesson.parts.join(" · ")}</p></div>
+        <pre class="basics-schematic" role="img" aria-label="${lesson.title} circuit diagram">${lesson.diagram}</pre>
+        <div class="basics-wiring"><p class="basics-label">HOW TO CONNECT</p><p>${lesson.wiring}</p></div>
+        <div class="basics-concept"><strong>Key idea</strong><span>${lesson.concept}</span></div>
+        <a class="basics-youtube-link" href="${youtubeUrl}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span>${youtubeLabel}<span aria-hidden="true">↗</span></a>
+      </article>`;
+  }).join("");
+}
 
 function classLabel(classes) {
   const first = Math.min(...classes);
@@ -649,6 +698,7 @@ function initializeProjectListing() {
 }
 
 if (grid) initializeProjectListing();
+if (basicsGrid) renderBasicsLessons();
 if (projectPage) renderProjectPage();
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = new Date().getFullYear();

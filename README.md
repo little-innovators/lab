@@ -8,6 +8,8 @@ The project gallery includes 13 selected Arduino, ESP8266, and Raspberry Pi Pico
 
 Selecting a project's image, name, or Explore link opens its detail page in a new tab. The shared `project.html` page reads the project ID from the URL and shows its overview, uses, parts, build guide, available code, reference images, and YouTube link. Missing code or diagrams are identified as unavailable instead of being fabricated. The 100 idea projects have generated build guides but do not include project-specific code or diagrams.
 
+The home page also has an Electronics 101 section with safe, regulated-5V beginner lessons for one LED, series LEDs, and parallel LEDs. To add a lesson video later, set that lesson's `youtubeUrl` in the `basicsLessons` array in `script.js`; an empty value shows a YouTube search link for the lesson.
+
 The copied ESP8266 sketches use `YOUR_WIFI_SSID` and `YOUR_WIFI_PASSWORD` placeholders. Replace them with your own details when testing locally, and never publish real network credentials.
 
 Before making the repository public, confirm you have permission to publish each included sketch and image.
