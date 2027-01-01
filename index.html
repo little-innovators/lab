@@ -96,8 +96,11 @@
       </div>
 
       <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <div class="project-list-actions" id="project-list-actions" hidden>
+        <button class="project-more-button" id="project-more-button" type="button" aria-controls="project-grid" aria-expanded="false">Explore more projects</button>
+      </div>
       <p class="empty-state" id="empty-state" hidden>No projects match those filters yet. Try another search or choose “All”.</p>
-      <p class="starter-note"><span aria-hidden="true">✦</span> These projects were selected from your ATL collection. Add YouTube videos or more project resources in <code>script.js</code>.</p>
+      <p class="starter-note"><span aria-hidden="true">✦</span> Explore ideas for Arduino, Raspberry Pi Pico, and ESP8266. Build files and videos can be added as projects are developed.</p>
     </section>
 
     <section class="how-section" id="how-it-works">
@@ -147,14 +150,10 @@
     <p>Made for the makers, tinkerers, and “what if?” thinkers.</p>
     <div class="creator-credit">
       <img src="ravi-ranjan.jpg" alt="Portrait of Ravi Ranjan" width="44" height="44" loading="lazy" decoding="async">
-      <span>Website created by<strong>Ravi Ranjan</strong></span>
+      <span class="creator-copy"><span class="creator-label">Website created by</span><strong>Ravi Ranjan</strong></span>
     </div>
     <span class="footer-copy">© <span id="current-year"></span> Little Innovators Lab</span>
   </footer>
 
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" type="button" aria-label="Close project details">×</button>
-    <div id="dialog-content"></div>
-  </dialog>
 </body>
 </html>
