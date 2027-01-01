@@ -162,6 +162,9 @@ kbd { padding: 3px 5px; border: 1px solid #e8e5ee; border-radius: 4px; color: #9
 .site-footer { min-height: 99px; padding: 18px 7.2%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .footer-brand { font-size: 17px; }.footer-brand .brand-mark { width: 31px; height: 31px; border-radius: 10px; font-size: 18px; }.footer-brand small { font-size: 7px; }
 .site-footer p, .footer-copy { margin: 0; color: #8d8b9b; font-size: 10px; }
+.creator-credit { display: flex; align-items: center; gap: 9px; color: #8d8b9b; font-size: 9px; line-height: 1.35; }
+.creator-credit img { width: 44px; height: 44px; flex: 0 0 44px; border: 2px solid white; border-radius: 50%; object-fit: cover; box-shadow: 0 3px 0 #e8e4dc, 0 6px 12px #29234012; }
+.creator-credit strong { display: block; margin-top: 2px; color: var(--ink); font: 700 11px "Space Grotesk", sans-serif; }
 .project-dialog { width: min(570px, calc(100% - 32px)); max-height: min(85vh, 760px); padding: 0; border: 0; border-radius: 14px; color: var(--ink); background: white; box-shadow: 0 25px 90px #07081877; }
 .project-dialog::backdrop { background: #101126b8; backdrop-filter: blur(4px); }
 .dialog-close { position: sticky; z-index: 2; float: right; top: 10px; margin: 12px 12px -48px 0; width: 34px; height: 34px; border: 1px solid #ffffff88; border-radius: 50%; color: var(--ink); background: #ffffffd9; font-size: 22px; line-height: 1; }
@@ -191,7 +194,7 @@ kbd { padding: 3px 5px; border: 1px solid #e8e5ee; border-radius: 4px; color: #9
   .how-section { padding: 60px 0; }.steps { grid-template-columns: 1fr; }.step-card { min-height: 155px; }.step-icon { margin-bottom: 15px; }
   .video-section { padding-top: 66px; padding-bottom: 67px; grid-template-columns: 1fr; gap: 29px; }.video-copy h2 { font-size: 39px; }.video-placeholder { min-height: 200px; }
   .closing-banner { min-height: 190px; margin-bottom: 50px; padding: 25px; align-items: flex-start; flex-direction: column; gap: 18px; }.closing-banner h2 { font-size: 23px; }.closing-spark { right: 3%; top: 7px; font-size: 72px; }
-  .site-footer { padding: 18px 6%; flex-wrap: wrap; gap: 13px; }.site-footer p { order: 3; flex-basis: 100%; }.footer-copy { font-size: 9px; }
+  .site-footer { padding: 18px 6%; flex-wrap: wrap; gap: 13px; }.creator-credit { order: 2; }.site-footer p { order: 3; flex-basis: 100%; }.footer-copy { order: 4; font-size: 9px; }
   .dialog-body { padding: 22px; }.dialog-body h2 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {
